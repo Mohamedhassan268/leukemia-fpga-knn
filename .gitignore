@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+# Large binaries / caches (regenerable; not tracked)
+*.pt
+*.pkl
+*.npy
+# Compiled simulation
+*.vvp
+*.vcd
+# Datasets & paper artifacts
+DATATSET/
+*.docx
+*.pdf
