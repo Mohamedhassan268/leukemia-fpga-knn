@@ -9,15 +9,15 @@ the dataset, the ViT/ResNet features, torch/timm and scikit-learn. Everything li
 from tests_ml import *
 ```
 
-## B7 — Patient-grouped split (the accuracy-claim fix) — DO THIS FIRST
-The current 0.998–1.0 numbers come from an **image-level** split (`train_test_split` in
-FPGA.py cell 6), which lets multiple fields of the same smear land in both train and test
-(leakage). Replace that cell:
+## B7 — Patient-grouped split (leakage control)
+`FPGA.py` cell 6 originally used an **image-level** split (`train_test_split`), which lets
+multiple fields of the same smear land in both train and test. The grouped results reported in
+the [main README](../README.md) use this split instead:
 
 ```python
 train_df, test_df, groups = make_grouped_split(df)   # asserts patients are disjoint
 ```
-Then **re-run the feature-extraction cells (8 / 9 / 17)** with these `train_df`/`test_df`, and
+Then re-run the feature-extraction cells (8 / 9 / 17) with these `train_df`/`test_df`, and
 re-evaluate:
 ```python
 res = frozen_pipeline(Xtr, Xte, ytr, yte, k=716)     # scaler -> MI -> KNN/SVM/GBT (train-only fit)

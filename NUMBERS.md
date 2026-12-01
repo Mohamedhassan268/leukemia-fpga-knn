@@ -1,8 +1,8 @@
 # NUMBERS.md — single source of truth
 
 Every value below is copied verbatim from a notebook output/code cell. Cell refs are
-`<notebook> cell N`. Notebooks: **A** = `ALLIDB2 (1).py` (binary task), **F** = `FPGA.py`
-(4-class + hardware), **P** = `PBS (1).py` (4-class, fine-tuned features).
+`<notebook> cell N`. Notebooks: **A** = `ALLIDB2.py` (binary task), **F** = `FPGA.py`
+(4-class + hardware), **P** = `PBS.py` (4-class, fine-tuned features).
 
 > ⚠️ DO NOT invent or round differently. If a number is not here, it is "to be filled".
 
